@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="description" content="Rahul Vaghela — Java Backend Developer. Spring Boot APIs & microservices for fintech. Ahmedabad, India / remote. €250/day, available now."/>
+<link rel="icon" href="data:,"/>
+<title>Rahul Vaghela — Java Backend Developer | Fintech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090D; --bg2:#0C1016; --card:#10151E; --card2:#141B26;
+  --line:#1E2836; --line2:#2C394D;
+  --text:#EEF3F8; --muted:#A3B0C0; --muted2:#6E7E93;
+  --accent:#B8F135; --ink:#0B1003; --teal:#2DD4BF;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+::selection{background:var(--accent);color:var(--ink)}
+main,header,footer{position:relative;z-index:1}
+.bg-glow{position:absolute;top:-160px;right:-60px;width:520px;height:520px;border-radius:50%;background:var(--accent);opacity:.09;filter:blur(110px);pointer-events:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(7,9,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;flex:none}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{padding:9px 13px;font-size:14.5px;font-weight:600;color:var(--muted);border-radius:999px}
+.nav-links a:hover{color:var(--text);background:var(--card2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;min-height:46px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#CBFF4D;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-ghost:hover{border-color:#43536C;background:var(--card)}
+.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:10px;font-size:20px;cursor:pointer}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 20px 16px;background:var(--bg2)}
+.mobile-menu a{display:block;padding:12px 6px;font-weight:700;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+
+/* reveal-once */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+
+/* hero */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid #33451A;background:#131A0C;padding:7px 13px 7px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#D7F79A}
+.pulse{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,241,53,.45)}70%{box-shadow:0 0 0 8px rgba(184,241,53,0)}100%{box-shadow:0 0 0 0 rgba(184,241,53,0)}}
+h1{font-size:54px;line-height:1.0;letter-spacing:-.04em;margin:18px 0 14px;font-weight:800}
+h1 .lime{color:var(--accent)}
+.niche{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;color:var(--text)}
+.niche span{color:var(--teal)}
+.lead{font-size:17px;color:var(--muted);line-height:1.65;max-width:580px;margin:0}
+.lead strong{color:var(--text)}
+.hero-meta-line{margin-top:14px;font-size:14px;font-weight:700;color:var(--muted2)}
+.hero-meta-line b{color:var(--muted)}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted2);font-weight:700;line-height:1.4;display:block;margin-top:5px}
+
+/* code window */
+.window{background:#0A0E14;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0E131B}
+.win-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.win-bar i:nth-child(1){background:#FF5F57}.win-bar i:nth-child(2){background:#FEBC2E}.win-bar i:nth-child(3){background:#28C840}
+.win-bar span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+pre{margin:0;padding:20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.2px;line-height:1.75;color:#C9D6E3}
+.c{color:#5B6B82}.k{color:#B8F135}.s{color:#7DD3FC}.f{color:#FDE68A}.n{color:#F0ABFC}
+.win-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:#0C1119}
+.win-foot b{color:var(--teal)}
+
+/* marquee */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:42px;padding:13px 0;overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.strip-inner{display:inline-flex;gap:38px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted2);animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:68px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:34px;line-height:1.07;letter-spacing:-.03em;margin:0 0 10px}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px;display:block}
+
+/* projects — case studies */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:0 16px;height:40px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--text);color:#080B0F;border-color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,border-color .2s ease;animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.proj:hover{transform:translateY(-3px);border-color:#3D5220}
+.proj.featured{grid-column:1/-1;background:linear-gradient(180deg,var(--card2),var(--card))}
+.proj-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.proj-top h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.proj.featured .proj-top h3{font-size:22px}
+.proj-top .when{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--teal);font-weight:700;white-space:nowrap;padding-top:4px}
+.src-tag{font-size:11.5px;font-weight:800;background:var(--accent);color:var(--ink);padding:5px 9px;border-radius:999px}
+.src-tag.alt{background:#fff;color:#111}
+.case{display:grid;gap:8px;margin:0}
+.case div{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:14.5px}
+.case dt{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;padding-top:3px}
+.case dd{margin:0;color:var(--muted)}
+.case dd strong{color:var(--text)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:12px;font-weight:700;background:#0C1118;border:1px solid var(--line);padding:5px 8px;border-radius:999px;color:var(--muted)}
+.proj-link{margin-top:auto;padding-top:4px;font-weight:800;font-size:14px;color:var(--accent)}
+.proj-link:hover{text-decoration:underline}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s ease,border-color .2s ease}
+.service:hover{border-color:#3D5220;transform:translateY(-3px)}
+.service .num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;font-weight:700}
+.service h3{margin:10px 0 8px;font-size:19px;letter-spacing:-.02em}
+.service p{margin:0;color:var(--muted);font-size:15px}
+.service ul{margin:14px 0 0;padding:0;list-style:none}
+.service li{font-size:14px;color:var(--muted);padding:6px 0 6px 20px;position:relative;border-top:1px solid var(--line)}
+.service li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.skill-group h3{margin:0 0 12px;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{padding:8px 12px;border-radius:999px;background:#0B0F16;border:1px solid var(--line);font-weight:700;font-size:13px}
+.chips span.hot{border-color:#3D5220;color:var(--accent)}
+.skill-note{margin-top:16px;color:var(--muted2);font-size:14px}
+.skill-note b{color:var(--muted)}
+
+/* timeline */
+.timeline{border-left:2px solid var(--line2);margin-left:6px;padding-left:26px;display:grid;gap:30px;max-width:820px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(184,241,53,.13)}
+.tl-item .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--teal);font-weight:700;letter-spacing:.05em}
+.tl-item h3{margin:5px 0 4px;font-size:19px}
+.tl-item h3 span{color:var(--muted);font-weight:700;font-size:15px}
+.tl-item p{margin:0;color:var(--muted);font-size:15px}
+.tl-item ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.tl-item li{margin:4px 0}
+
+/* contact */
+.hire{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.cta-panel{background:var(--accent);color:#0C1204;border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.cta-panel h3{font-size:29px;line-height:1.05;letter-spacing:-.03em;margin:0}
+.cta-panel p{margin:8px 0 0;color:#2C3D10;font-weight:600}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap}
+.rate{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:12px 14px;font-weight:700;font-size:13.5px}
+.rate b{font-size:19px;display:block;line-height:1.15}
+.cta-mail{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;background:#0A0F05;color:#fff;font-weight:800;font-size:15px;align-self:flex-start}
+.platforms{display:grid;gap:10px;align-content:start}
+.platform{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;transition:border-color .2s ease,transform .2s ease}
+.platform:hover{border-color:#3D5220;transform:translateY(-2px)}
+.platform b{font-size:15.5px;display:block}
+.platform span{font-size:13px;color:var(--muted2);font-weight:600;word-break:break-all}
+.platform .go{color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--text);text-align:left;padding:20px 4px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:16px;cursor:pointer;min-height:56px;align-items:center}
+.faq-a{display:none;padding:0 4px 20px;color:var(--muted);max-width:760px}
+.faq-item.open .faq-a{display:block}
+
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:920px){
+  .nav-links{display:none}.menu-btn{display:grid;place-items:center;flex:none}
+  .nav .btn{display:none}
+  pre{font-size:11.5px;white-space:pre-wrap;word-break:break-word}
+  h1{font-size:40px}.niche{font-size:18px}
+  .hero{padding-top:34px}
+  .hero-grid,.hire{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,1fr)}
+  .services,.projects,.skill-groups{grid-template-columns:1fr}
+  .proj.featured{grid-column:auto}
+  section{padding:52px 0}
+  .case div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:520px){.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="avatar">RV</span><span>Rahul Vaghela<small>Java Backend Developer</small></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="#contact" class="btn btn-primary">Hire me — €250/day</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#work">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1) HERO -->
+  <div class="hero">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="avail"><span class="pulse"></span> Available now — for freelance &amp; contract work</span>
+          <h1>Rahul Vaghela<span class="lime">.</span></h1>
+          <p class="niche">Java Backend Developer — <span>Spring Boot APIs &amp; microservices for fintech</span></p>
+          <p class="lead">I build backends for lending, payments and commerce products — <strong>Apache Camel gateways, Kafka event flows and secure REST APIs</strong>. Currently on a retail loan-origination platform at Seedz Technologies, with client projects delivered via Upwork.</p>
+          <p class="hero-meta-line">📍 <b>Ahmedabad, India</b> · Remote for Seedz's Dubai office · Open to projects worldwide</p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-primary">View Projects ↓</a>
+            <a href="https://contra.com/rahul_vaghela_za76gdup/work" target="_blank" rel="noopener" class="btn btn-ghost">View CV on Contra ↗</a>
+            <a href="#contact" class="btn btn-ghost">Contact</a>
+          </div>
+        </div>
+        <div class="window" aria-label="Profile as code">
+          <div class="win-bar"><i></i><i></i><i></i><span>rahul-vaghela / profile.java</span></div>
+          <pre><span class="c">// Fintech backend — profile in code</span>
+<span class="k">@Developer</span>
+<span class="k">public class</span> <span class="f">RahulVaghela</span> {
+
+  String basedIn  = <span class="s">"Ahmedabad, India — remote"</span>;
+  String current  = <span class="s">"Seedz · loan origination"</span>;
+  String rate     = <span class="s">"€250/day"</span>;
+
+  String[] stack = {
+    <span class="s">"Java 21"</span>, <span class="s">"Spring Boot"</span>,
+    <span class="s">"Apache Camel"</span>, <span class="s">"Kafka"</span>,
+    <span class="s">"PostgreSQL"</span>, <span class="s">"Docker"</span>
+  };
+
+  <span class="k">boolean</span> <span class="f">available</span>() {
+    <span class="k">return</span> <span class="n">true</span>;
+  }
+}</pre>
+          <div class="win-foot"><span>Status: <b>● Available now</b></span><span>English fluent · Hindi native · German basic</span></div>
+        </div>
+      </div>
+
+      <!-- 2) PROOF STRIP — verified numbers only -->
+      <div class="proof reveal">
+        <div class="stat"><b><span data-count="3.5" data-dec="1">0</span><em> yrs</em></b><span>Backend experience — Opl, VasyERP, Seedz</span></div>
+        <div class="stat"><b><span data-count="10">0</span><em> projects</em></b><span>Industry + Upwork client projects delivered</span></div>
+        <div class="stat"><b><span data-count="30">0</span><em>%</em></b><span>API response-time cut achieved in optimisation work</span></div>
+        <div class="stat"><b><span data-count="5000">0</span><em>+</em></b><span>Requests handled by the services behind that optimisation</span></div>
+      </div>
+    </div>
+    <div class="strip" aria-hidden="true"><div class="strip-inner" id="strip"></div></div>
+  </div>
+
+  <!-- 3) SELECTED WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Selected work</span><h2>Case studies, strongest first</h2><p>Each project in three lines — the problem, my role, the outcome. No invented results: full project pages with screenshots are linked to Contra / Upwork where they exist.</p></div>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="apis">APIs</button>
+        <button class="chip" data-filter="payments">Payments</button>
+        <button class="chip" data-filter="fintech">Fintech</button>
+      </div>
+      <div class="projects" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4) SERVICES -->
+  <section id="services" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Services</span><h2>What you can hire me for</h2></div>
+      <div class="services">
+        <article class="service reveal">
+          <span class="num">/ 01</span>
+          <h3>Spring Boot REST APIs &amp; Microservices</h3>
+          <p>Secure, well-structured APIs and microservices built to production standard.</p>
+          <ul><li>REST API design &amp; validation</li><li>Spring Security, JPA / Hibernate</li><li>PostgreSQL · MongoDB · Redis</li></ul>
+        </article>
+        <article class="service reveal d1">
+          <span class="num">/ 02</span>
+          <h3>Payment Gateway Integration</h3>
+          <p>Apache Camel gateways that relay, transform and route calls between systems and payment providers cleanly.</p>
+          <ul><li>Camel routes &amp; gateways — Karavan / JBang</li><li>Third-party &amp; payment integrations</li><li>ONDC &amp; platform integrations</li></ul>
+        </article>
+        <article class="service reveal d2">
+          <span class="num">/ 03</span>
+          <h3>Kafka Event-Driven Systems &amp; Performance</h3>
+          <p>Event-driven architecture and performance work on existing backends — measured, not guessed.</p>
+          <ul><li>Kafka event flows</li><li>API performance optimisation</li><li>Docker · AWS delivery</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Skills</span><h2>The stack I work in</h2><p>Grouped by how I use them. No percentage bars — if it's listed, I've worked with it on a real project.</p></div>
+      <div class="skill-groups">
+        <article class="skill-group reveal">
+          <h3>Backend core</h3>
+          <div class="chips"><span class="hot">Java 21</span><span class="hot">Core Java</span><span class="hot">Spring Boot</span><span class="hot">Spring Security</span><span>JPA</span><span>Hibernate</span><span>Microservices</span><span>API Design</span></div>
+        </article>
+        <article class="skill-group reveal d1">
+          <h3>Data</h3>
+          <div class="chips"><span class="hot">PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>SQL</span></div>
+        </article>
+        <article class="skill-group reveal">
+          <h3>Integration &amp; messaging</h3>
+          <div class="chips"><span class="hot">Apache Camel</span><span class="hot">Karavan</span><span>JBang</span><span class="hot">Kafka</span><span>BPMN (bpmn.io)</span><span>Apache KIE</span></div>
+        </article>
+        <article class="skill-group reveal d1">
+          <h3>Delivery &amp; tools</h3>
+          <div class="chips"><span class="hot">Docker</span><span>AWS (EC2)</span><span>GitHub</span><span>Git / GitLab</span><span>Supabase</span></div>
+        </article>
+      </div>
+      <p class="skill-note reveal"><b>Honest note:</b> Kubernetes is <b>familiar only — not production</b>. I'd rather tell you that up front than oversell it.</p>
+    </div>
+  </section>
+
+  <!-- 6) EXPERIENCE -->
+  <section id="experience" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Experience</span><h2>Timeline</h2></div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="when">JUN 2026 — PRESENT</span>
+          <h3>Backend Engineer <span>· Seedz Technologies — Dubai office, remote from Ahmedabad</span></h3>
+          <p>Retail loan-origination platform for the Saudi market.</p>
+          <ul><li>Customer, origination, identity &amp; offer API gateways in Apache Camel / Karavan, run with JBang.</li><li>Kafka event flow across decision → offer → operate stages; loan flow modelled in BPMN.</li></ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="when">FEB 2024 — JUN 2026</span>
+          <h3>Backend Developer <span>· Opl — Fintech platform</span></h3>
+          <p>Fintech product backends — APIs and services in the finance space, alongside Upwork client work.</p>
+          <ul><li>Spring Boot APIs &amp; microservices for a fintech platform.</li><li>Performance optimisation work — 30% API response-time cut on services handling 5,000+ requests.</li></ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="when">JUN — DEC 2023</span>
+          <h3>Backend Developer <span>· VasyERP</span></h3>
+          <p>ERP / retail platform backend, including ONDC network integration work.</p>
+          <ul><li>ONDC integration connecting the ERP platform to India's open commerce network.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Contact</span><h2>Let's build your backend</h2><p>Available now at €250/day, 100% remote. Fastest reply is email or Upwork — both checked daily.</p></div>
+      <div class="hire">
+        <div class="cta-panel reveal">
+          <div>
+            <h3>Have an API, gateway or fintech backend to build?</h3>
+            <p>Tell me what it needs to do and who it's for — I'll reply with how I'd approach it and a straight answer on fit.</p>
+          </div>
+          <div class="rate-row">
+            <div class="rate"><b>€250/day</b>Freelance rate</div>
+            <div class="rate"><b>Available now</b>Remote · worldwide</div>
+            <div class="rate"><b>Ahmedabad, India</b>IST · Dubai-office hours overlap</div>
+          </div>
+          <a class="cta-mail" href="mailto:rahulvaghela1428@gmail.com?subject=Backend%20project%20—%20via%20portfolio">Email me — rahulvaghela1428@gmail.com</a>
+        </div>
+        <div class="platforms reveal d1">
+          <a class="platform" href="mailto:rahulvaghela1428@gmail.com"><div><b>Email</b><span>rahulvaghela1428@gmail.com</span></div><span class="go">Write ↗</span></a>
+          <a class="platform" href="https://www.linkedin.com/in/rahulvaghela0428" target="_blank" rel="noopener"><div><b>LinkedIn</b><span>linkedin.com/in/rahulvaghela0428</span></div><span class="go">Connect ↗</span></a>
+          <a class="platform" href="https://github.com/rahulvaghela026" target="_blank" rel="noopener"><div><b>GitHub</b><span>github.com/rahulvaghela026</span></div><span class="go">View code ↗</span></a>
+          <a class="platform" href="https://www.upwork.com/freelancers/~0171bfa0a5272045b1" target="_blank" rel="noopener"><div><b>Upwork</b><span>7 client projects · hire me there</span></div><span class="go">Hire me ↗</span></a>
+          <a class="platform" href="https://contra.com/rahul_vaghela_za76gdup/work" target="_blank" rel="noopener"><div><b>Contra</b><span>Services, projects &amp; CV published</span></div><span class="go">View ↗</span></a>
+          <a class="platform" href="https://www.freelancermap.com/profile/freelance-backend-engineer-java-spring-boot-microservices-fintech-payments" target="_blank" rel="noopener"><div><b>freelancermap</b><span>€250/day · 100% available</span></div><span class="go">View ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head reveal"><span class="label">For recruiters</span><h2>Good to know</h2></div>
+      <div class="faq reveal">
+        <div class="faq-item"><button class="faq-q">What do you charge? <span>+</span></button><div class="faq-a">€250/day for freelance and contract work, remote only — the rate published on my freelancermap, Contra and freelance.de profiles.</div></div>
+        <div class="faq-item"><button class="faq-q">Where are you based? <span>+</span></button><div class="faq-a">Ahmedabad, Gujarat, India — working remotely for the Dubai office of Seedz Technologies. For employed roles in Germany, Finland or Sweden I need visa sponsorship (EU Blue Card / specialist permit routes).</div></div>
+        <div class="faq-item"><button class="faq-q">Can I verify the projects on this page? <span>+</span></button><div class="faq-a">Yes. Every Upwork project links to its real Contra project page, and the full portfolios are on Upwork, Contra and freelancermap. Employment work (Seedz, Opl, VasyERP) is in the timeline above with dates.</div></div>
+        <div class="faq-item"><button class="faq-q">Which languages do you work in? <span>+</span></button><div class="faq-a">English fluent (working language), Hindi native, Gujarati at home, German basic (A1–A2).</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:15px"><span class="avatar" style="width:30px;height:30px;font-size:12px">RV</span> Rahul Vaghela</div>
+    <span>Java · Spring Boot · Camel · Kafka — Ahmedabad, India</span>
+    <span>© 2026 Rahul Vaghela</span>
+  </div>
+</footer>
+
+<script>
+/* ---- Case-study projects: Problem -> Role -> Outcome. Strongest first. ---- */
+var projects=[
+ {title:"Retail Loan Origination — Seedz",when:"Jun 2026 — Present",src:"Seedz · Employment",alt:true,featured:true,cats:["apis","payments","fintech"],
+  problem:"A retail lending product needs customer, origination, identity and offer systems to talk to each other reliably as an application moves from application to decision to payout stages.",
+  role:"Backend engineer — I build and maintain the Apache Camel API gateways (designed in Karavan, run with JBang) and the Kafka event flow, with the loan process modelled in BPMN.",
+  outcome:"Gateways live in the platform's integration layer; applications flow through decision → offer → operate stages on events instead of manual hand-offs.",
+  tags:["Java","Spring Boot","Apache Camel","Karavan","Kafka","BPMN"],link:""},
+ {title:"Fintech Platform — Opl",when:"Feb 2024 — Jun 2026",src:"Opl · Employment",alt:true,cats:["apis","fintech"],
+  problem:"A fintech product needed dependable backend APIs and services that stay fast as request volume grows.",
+  role:"Backend developer — Spring Boot APIs and microservices for the platform, including performance optimisation work.",
+  outcome:"Optimisation cut API response time by 30% on services handling 5,000+ requests.",
+  tags:["Java","Spring Boot","Microservices","REST APIs"],link:""},
+ {title:"ONDC Integration — VasyERP",when:"2023",src:"VasyERP · Employment",alt:true,cats:["apis","payments"],
+  problem:"VasyERP's retail/ERP platform needed to connect to ONDC, India's open commerce network, so its sellers could trade on the network.",
+  role:"Backend developer — built the ONDC integration between the ERP platform and the network.",
+  outcome:"Integration delivered and published as a portfolio project on Contra and freelancermap.",
+  tags:["Java","ONDC","Integrations","APIs"],link:"https://contra.com/p/R3WERAXE-ondc-integration-vasy"},
+ {title:"Farm-link",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"The farming ecosystem needed a practical way to link farmers and buyers in one workflow.",
+  role:"Backend developer — built the platform backend and its data workflow for the client via Upwork.",
+  outcome:"Delivered as a completed Upwork project; full page with the original project files is on Contra.",
+  tags:["Java","Backend","Platform"],link:"https://contra.com/p/cs337LXA"},
+ {title:"Nutrition AI — BiteRite",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"A nutrition product needed AI-driven food features with a mobile app users could actually stick with.",
+  role:"Developer via Upwork — worked on the product with a React Native mobile app and its supporting backend.",
+  outcome:"Delivered as a completed Upwork project; screenshots and details are on Contra and Upwork.",
+  tags:["React Native","AI","Mobile"],link:"https://contra.com/p/UWF3gcNm"},
+ {title:"Sports Venue Booking — PickupHub",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","payments"],
+  problem:"Sports venues and players needed real-time availability and a booking flow that doesn't double-book a slot.",
+  role:"Developer via Upwork — built the real-time booking platform for the client.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Real-time","Booking","Platform"],link:"https://contra.com/p/OLrmbAOL-real-time-sports-venue-booking-platform"},
+ {title:"Ticketing & Events — Ticket Fairy",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","payments"],
+  problem:"Event organisers needed ticketing and event management in one place instead of scattered tools.",
+  role:"Developer via Upwork — built the ticketing and event management platform.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Ticketing","Events","Platform"],link:"https://contra.com/p/UrqBm6oY-ticketing-and-event-management-platform-development"},
+ {title:"E-Commerce Backend — Harts of Stur",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"A UK retailer needed an e-commerce backend that holds up at high volume.",
+  role:"Backend developer via Upwork — worked on the high-volume e-commerce platform backend.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["E-commerce","Backend","High Volume"],link:"https://contra.com/p/LAZPLv7E-high-volume-e-commerce-platform-backend"},
+ {title:"Financial Dashboard — Prosperety",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","fintech"],
+  problem:"Users needed a clear, data-driven view of their finances instead of scattered numbers.",
+  role:"Developer via Upwork — built the financial solution dashboard platform.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Finance","Dashboards","Backend"],link:"https://contra.com/p/cqcrql7F-financial-solution-dashboard-platform"}
+];
+function renderProjects(filter){
+  var grid=document.getElementById('projectGrid'); grid.innerHTML='';
+  projects.filter(function(p){return filter==='all'||p.cats.indexOf(filter)>-1;}).forEach(function(p,i){
+    var el=document.createElement('article');
+    el.className='proj'+(p.featured&&filter==='all'?' featured':'');
+    el.style.animationDelay=(i*0.05)+'s';
+    var linkHtml=p.link?'<a class="proj-link" href="'+p.link+'" target="_blank" rel="noopener">View full project on Contra ↗</a>':'<span class="proj-link" style="color:var(--muted2)">Employment project — details in Experience ↓</span>';
+    el.innerHTML='<div class="proj-top"><h3>'+p.title+'</h3><span class="when">'+p.when+'</span></div>'
+      +'<div><span class="src-tag'+(p.alt?' alt':'')+'">'+p.src+'</span></div>'
+      +'<dl class="case"><div><dt>Problem</dt><dd>'+p.problem+'</dd></div><div><dt>My role</dt><dd>'+p.role+'</dd></div><div><dt>Outcome</dt><dd><strong>'+p.outcome+'</strong></dd></div></dl>'
+      +'<div class="tags">'+p.tags.map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'
+      +linkHtml;
+    grid.appendChild(el);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">Nothing in this filter yet.</p>';
+}
+renderProjects('all');
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active');});c.classList.add('active');renderProjects(c.dataset.filter);});});
+
+/* marquee */
+var words=['Java 21','Spring Boot','Apache Camel','Karavan','Kafka','Microservices','REST APIs','PostgreSQL','Docker','Spring Security','Fintech','Payments'];
+document.getElementById('strip').innerHTML=words.concat(words).map(function(w){return '<span>✦ &nbsp;'+w+'</span>';}).join('');
+
+/* animated counters — run once */
+function animateCount(el){
+  var end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0',10),start=null;
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1100,1),e=1-Math.pow(1-p,3),v=end*e;el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var cObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cObs.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cObs.observe(el);});
+
+/* reveal-once on scroll */
+var rObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rObs.observe(el);});
+
+/* menu */
+document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('mobileMenu').classList.toggle('open');});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open');});});
+
+/* faq */
+document.querySelectorAll('.faq-item').forEach(function(item){
+  item.querySelector('.faq-q').addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q span').textContent='+';});
+    if(!open){item.classList.add('open');item.querySelector('.faq-q span').textContent='−';}
+  });
+});
+</script>
+</body>
+</html>
