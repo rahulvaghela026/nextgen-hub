@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="description" content="Rahul Vaghela — Java Backend Developer. Spring Boot APIs & microservices for fintech. Ahmedabad, India / remote. €250/day, available now."/>
+<link rel="icon" href="data:,"/>
+<title>Rahul Vaghela — Java Backend Developer | Fintech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090D; --bg2:#0C1016; --card:#10151E; --card2:#141B26;
+  --line:#1E2836; --line2:#2C394D;
+  --text:#EEF3F8; --muted:#A3B0C0; --muted2:#6E7E93;
+  --accent:#B8F135; --ink:#0B1003; --teal:#2DD4BF;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+::selection{background:var(--accent);color:var(--ink)}
+main,header,footer{position:relative;z-index:1}
+.bg-glow{position:absolute;top:-160px;right:-60px;width:520px;height:520px;border-radius:50%;background:var(--accent);opacity:.09;filter:blur(110px);pointer-events:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(7,9,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;flex:none}
+.logo small{display:block;font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{padding:9px 13px;font-size:14.5px;font-weight:600;color:var(--muted);border-radius:999px}
+.nav-links a:hover{color:var(--text);background:var(--card2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;min-height:46px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#CBFF4D;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-ghost:hover{border-color:#43536C;background:var(--card)}
+.menu-btn{display:none;background:var(--card);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:10px;font-size:20px;cursor:pointer}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 20px 16px;background:var(--bg2)}
+.mobile-menu a{display:block;padding:12px 6px;font-weight:700;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+
+/* reveal-once */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+
+/* hero */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid #33451A;background:#131A0C;padding:7px 13px 7px 9px;border-radius:999px;font-size:13px;font-weight:700;color:#D7F79A}
+.pulse{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,241,53,.45)}70%{box-shadow:0 0 0 8px rgba(184,241,53,0)}100%{box-shadow:0 0 0 0 rgba(184,241,53,0)}}
+h1{font-size:54px;line-height:1.0;letter-spacing:-.04em;margin:18px 0 14px;font-weight:800}
+h1 .lime{color:var(--accent)}
+.niche{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;color:var(--text)}
+.niche span{color:var(--teal)}
+.lead{font-size:17px;color:var(--muted);line-height:1.65;max-width:580px;margin:0}
+.lead strong{color:var(--text)}
+.hero-meta-line{margin-top:14px;font-size:14px;font-weight:700;color:var(--muted2)}
+.hero-meta-line b{color:var(--muted)}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted2);font-weight:700;line-height:1.4;display:block;margin-top:5px}
+
+/* code window */
+.window{background:#0A0E14;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0E131B}
+.win-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.win-bar i:nth-child(1){background:#FF5F57}.win-bar i:nth-child(2){background:#FEBC2E}.win-bar i:nth-child(3){background:#28C840}
+.win-bar span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+pre{margin:0;padding:20px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.2px;line-height:1.75;color:#C9D6E3}
+.c{color:#5B6B82}.k{color:#B8F135}.s{color:#7DD3FC}.f{color:#FDE68A}.n{color:#F0ABFC}
+.win-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:#0C1119}
+.win-foot b{color:var(--teal)}
+
+/* marquee */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:42px;padding:13px 0;overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.strip-inner{display:inline-flex;gap:38px;font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted2);animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:68px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:34px;line-height:1.07;letter-spacing:-.03em;margin:0 0 10px}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px;display:block}
+
+/* projects — case studies */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:0 16px;height:40px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--text);color:#080B0F;border-color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,border-color .2s ease;animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.proj:hover{transform:translateY(-3px);border-color:#3D5220}
+.proj.featured{grid-column:1/-1;background:linear-gradient(180deg,var(--card2),var(--card))}
+.proj-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.proj-top h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.proj.featured .proj-top h3{font-size:22px}
+.proj-top .when{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--teal);font-weight:700;white-space:nowrap;padding-top:4px}
+.src-tag{font-size:11.5px;font-weight:800;background:var(--accent);color:var(--ink);padding:5px 9px;border-radius:999px}
+.src-tag.alt{background:#fff;color:#111}
+.case{display:grid;gap:8px;margin:0}
+.case div{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:14.5px}
+.case dt{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;padding-top:3px}
+.case dd{margin:0;color:var(--muted)}
+.case dd strong{color:var(--text)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:12px;font-weight:700;background:#0C1118;border:1px solid var(--line);padding:5px 8px;border-radius:999px;color:var(--muted)}
+.proj-link{margin-top:auto;padding-top:4px;font-weight:800;font-size:14px;color:var(--accent)}
+.proj-link:hover{text-decoration:underline}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s ease,border-color .2s ease}
+.service:hover{border-color:#3D5220;transform:translateY(-3px)}
+.service .num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;font-weight:700}
+.service h3{margin:10px 0 8px;font-size:19px;letter-spacing:-.02em}
+.service p{margin:0;color:var(--muted);font-size:15px}
+.service ul{margin:14px 0 0;padding:0;list-style:none}
+.service li{font-size:14px;color:var(--muted);padding:6px 0 6px 20px;position:relative;border-top:1px solid var(--line)}
+.service li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.skill-group h3{margin:0 0 12px;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{padding:8px 12px;border-radius:999px;background:#0B0F16;border:1px solid var(--line);font-weight:700;font-size:13px}
+.chips span.hot{border-color:#3D5220;color:var(--accent)}
+.skill-note{margin-top:16px;color:var(--muted2);font-size:14px}
+.skill-note b{color:var(--muted)}
+
+/* timeline */
+.timeline{border-left:2px solid var(--line2);margin-left:6px;padding-left:26px;display:grid;gap:30px;max-width:820px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(184,241,53,.13)}
+.tl-item .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--teal);font-weight:700;letter-spacing:.05em}
+.tl-item h3{margin:5px 0 4px;font-size:19px}
+.tl-item h3 span{color:var(--muted);font-weight:700;font-size:15px}
+.tl-item p{margin:0;color:var(--muted);font-size:15px}
+.tl-item ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.tl-item li{margin:4px 0}
+
+/* contact */
+.hire{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.cta-panel{background:var(--accent);color:#0C1204;border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.cta-panel h3{font-size:29px;line-height:1.05;letter-spacing:-.03em;margin:0}
+.cta-panel p{margin:8px 0 0;color:#2C3D10;font-weight:600}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap}
+.rate{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:12px 14px;font-weight:700;font-size:13.5px}
+.rate b{font-size:19px;display:block;line-height:1.15}
+.cta-mail{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;background:#0A0F05;color:#fff;font-weight:800;font-size:15px;align-self:flex-start}
+.platforms{display:grid;gap:10px;align-content:start}
+.platform{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;transition:border-color .2s ease,transform .2s ease}
+.platform:hover{border-color:#3D5220;transform:translateY(-2px)}
+.platform b{font-size:15.5px;display:block}
+.platform span{font-size:13px;color:var(--muted2);font-weight:600;word-break:break-all}
+.platform .go{color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:var(--text);text-align:left;padding:20px 4px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:16px;cursor:pointer;min-height:56px;align-items:center}
+.faq-a{display:none;padding:0 4px 20px;color:var(--muted);max-width:760px}
+.faq-item.open .faq-a{display:block}
+
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:920px){
+  .nav-links{display:none}.menu-btn{display:grid;place-items:center;flex:none}
+  .nav .btn{display:none}
+  pre{font-size:11.5px;white-space:pre-wrap;word-break:break-word}
+  h1{font-size:40px}.niche{font-size:18px}
+  .hero{padding-top:34px}
+  .hero-grid,.hire{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,1fr)}
+  .services,.projects,.skill-groups{grid-template-columns:1fr}
+  .proj.featured{grid-column:auto}
+  section{padding:52px 0}
+  .case div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:520px){.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* job tracker */
+#tracker{scroll-margin-top:70px}
+.job-list{scroll-margin-top:160px}
+.tracker-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.tracker-head .sec-head{margin-bottom:0}
+.updated-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.updated-pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:block}
+.tracker-dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
+.tcard.pending::before{background:var(--teal)}
+.tcard.rejected::before{background:#F87171}
+.tcard.countries::before{background:#7DD3FC}
+.tcard b{display:block;font-size:38px;line-height:1;letter-spacing:-.03em}
+.tcard span{display:block;margin-top:7px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tcard small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted2);font-weight:600}
+.country-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.country-panel h3{margin:0 0 4px;font-size:16.5px}
+.country-panel p{margin:0 0 14px;color:var(--muted2);font-size:13.5px;font-weight:600}
+.country-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 22px}
+.country-item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 10px;color:var(--text);cursor:pointer;font:inherit}
+.country-item:hover{background:var(--card2)}
+.country-item.active{border-color:#3D5220;background:#11180B}
+.country-name{font-size:14px;font-weight:700}
+.country-count{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--accent)}
+.country-track{grid-column:1/-1;height:5px;border-radius:99px;background:#0B0F16;overflow:hidden;display:block}
+.country-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--accent))}
+.tracker-controls{position:sticky;top:78px;z-index:30;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(12,16,22,.94);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:16px;padding:12px;margin-bottom:12px}
+.status-chips{display:flex;gap:7px;flex-wrap:wrap}
+.tchip{padding:0 15px;height:42px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:800;cursor:pointer;font-size:14px;font-family:inherit}
+.tchip:hover{color:var(--text)}
+.tchip.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.tchip .n{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.75}
+.tracker-controls select,.tracker-search input{height:42px;border-radius:999px;border:1px solid var(--line2);background:#0B0F16;color:var(--text);font:inherit;font-size:14px;font-weight:700;padding:0 15px;outline:none}
+.tracker-controls select:focus,.tracker-search input:focus{border-color:var(--accent)}
+.tracker-search{flex:1;min-width:210px}
+.tracker-search input{width:100%}
+.tracker-search input::placeholder{color:var(--muted2);font-weight:600}
+.showing{font-size:13.5px;color:var(--muted2);font-weight:700;white-space:nowrap;padding:0 4px}
+.showing b{color:var(--text)}
+.job-list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.job-head,.job-row{display:grid;grid-template-columns:minmax(250px,1.65fr) minmax(145px,.8fr) 112px 76px 108px 38px;gap:16px;align-items:center;padding:14px 18px}
+.job-head{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);font-weight:700;background:#0C1119;padding-top:12px;padding-bottom:12px}
+.job-row{border-top:1px solid var(--line);animation:pop .35s ease both}
+.job-row:hover{background:var(--card2)}
+.job-company{font-weight:800;font-size:15.5px;line-height:1.35}
+.job-title{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.job-loc{font-size:14px;font-weight:700}
+.job-loc span{display:block;color:var(--muted2);font-size:12.5px;font-weight:600}
+.job-date{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.score-pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:4px 9px;color:var(--muted)}
+.score-pill.high{color:var(--accent);border-color:#3D5220;background:#11180B}
+.score-pill.mid{color:var(--teal);border-color:#134E4A}
+.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.status-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status-badge.pending{color:#4ADE80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35)}
+.status-badge.rejected{color:#F87171;background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.35)}
+.status-badge.uncertain{color:#FBBF24;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.38)}
+.status-badge.approved{color:#7DD3FC;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.38)}
+.status-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
+.status-date{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted2);font-weight:700;white-space:nowrap}
+.job-link-btn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--accent);font-weight:800;font-size:15px}
+.job-link-btn:hover{border-color:var(--accent);background:#11180B}
+.job-empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.job-empty b{color:var(--text);display:block;font-size:17px;margin-bottom:5px}
+.tracker-note{margin:14px 2px 0;color:var(--muted2);font-size:13px;line-height:1.65;max-width:860px}
+@media(max-width:920px){
+  .tracker-dash{grid-template-columns:repeat(2,1fr)}
+  .country-grid{grid-template-columns:1fr}
+  .tracker-controls{top:74px}
+  .job-list{scroll-margin-top:262px}
+  .tracker-search{flex-basis:100%;order:3}
+  .job-head{display:none}
+  .job-row{grid-template-columns:1fr auto;gap:8px 12px;padding:16px}
+  .job-main{grid-column:1}
+  .job-link-cell{grid-column:2;grid-row:1}
+  .job-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center}
+  .job-loc span{display:inline;margin-left:5px}
+}
+@media(max-width:520px){.tcard{padding:16px}.tcard b{font-size:31px}.tracker-controls select{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="avatar">RV</span><span>Rahul Vaghela<small>Java Backend Developer</small></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#tracker">Job Tracker</a><a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="#contact" class="btn btn-primary">Hire me — €250/day</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#work">Projects</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#tracker">Job Tracker</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1) HERO -->
+  <div class="hero">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="avail"><span class="pulse"></span> Available now — for freelance &amp; contract work</span>
+          <h1>Rahul Vaghela<span class="lime">.</span></h1>
+          <p class="niche">Java Backend Developer — <span>Spring Boot APIs &amp; microservices for fintech</span></p>
+          <p class="lead">I build backends for lending, payments and commerce products — <strong>Apache Camel gateways, Kafka event flows and secure REST APIs</strong>. Currently on a retail loan-origination platform at Seedz Technologies, with client projects delivered via Upwork.</p>
+          <p class="hero-meta-line">📍 <b>Ahmedabad, India</b> · Remote for Seedz's Dubai office · Open to projects worldwide</p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-primary">View Projects ↓</a>
+            <a href="https://contra.com/rahul_vaghela_za76gdup/work" target="_blank" rel="noopener" class="btn btn-ghost">View CV on Contra ↗</a>
+            <a href="#contact" class="btn btn-ghost">Contact</a>
+          </div>
+        </div>
+        <div class="window" aria-label="Profile as code">
+          <div class="win-bar"><i></i><i></i><i></i><span>rahul-vaghela / profile.java</span></div>
+          <pre><span class="c">// Fintech backend — profile in code</span>
+<span class="k">@Developer</span>
+<span class="k">public class</span> <span class="f">RahulVaghela</span> {
+
+  String basedIn  = <span class="s">"Ahmedabad, India — remote"</span>;
+  String current  = <span class="s">"Seedz · loan origination"</span>;
+  String rate     = <span class="s">"€250/day"</span>;
+
+  String[] stack = {
+    <span class="s">"Java 21"</span>, <span class="s">"Spring Boot"</span>,
+    <span class="s">"Apache Camel"</span>, <span class="s">"Kafka"</span>,
+    <span class="s">"PostgreSQL"</span>, <span class="s">"Docker"</span>
+  };
+
+  <span class="k">boolean</span> <span class="f">available</span>() {
+    <span class="k">return</span> <span class="n">true</span>;
+  }
+}</pre>
+          <div class="win-foot"><span>Status: <b>● Available now</b></span><span>English fluent · Hindi native · German basic</span></div>
+        </div>
+      </div>
+
+      <!-- 2) PROOF STRIP — verified numbers only -->
+      <div class="proof reveal">
+        <div class="stat"><b><span data-count="3.5" data-dec="1">0</span><em> yrs</em></b><span>Backend experience — Opl, VasyERP, Seedz</span></div>
+        <div class="stat"><b><span data-count="10">0</span><em> projects</em></b><span>Industry + Upwork client projects delivered</span></div>
+        <div class="stat"><b><span data-count="30">0</span><em>%</em></b><span>API response-time cut achieved in optimisation work</span></div>
+        <div class="stat"><b><span data-count="5000">0</span><em>+</em></b><span>Requests handled by the services behind that optimisation</span></div>
+      </div>
+    </div>
+    <div class="strip" aria-hidden="true"><div class="strip-inner" id="strip"></div></div>
+  </div>
+
+  <!-- 3) SELECTED WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Selected work</span><h2>Case studies, strongest first</h2><p>Each project in three lines — the problem, my role, the outcome. No invented results: full project pages with screenshots are linked to Contra / Upwork where they exist.</p></div>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="apis">APIs</button>
+        <button class="chip" data-filter="payments">Payments</button>
+        <button class="chip" data-filter="fintech">Fintech</button>
+      </div>
+      <div class="projects" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4) SERVICES -->
+  <section id="services" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Services</span><h2>What you can hire me for</h2></div>
+      <div class="services">
+        <article class="service reveal">
+          <span class="num">/ 01</span>
+          <h3>Spring Boot REST APIs &amp; Microservices</h3>
+          <p>Secure, well-structured APIs and microservices built to production standard.</p>
+          <ul><li>REST API design &amp; validation</li><li>Spring Security, JPA / Hibernate</li><li>PostgreSQL · MongoDB · Redis</li></ul>
+        </article>
+        <article class="service reveal d1">
+          <span class="num">/ 02</span>
+          <h3>Payment Gateway Integration</h3>
+          <p>Apache Camel gateways that relay, transform and route calls between systems and payment providers cleanly.</p>
+          <ul><li>Camel routes &amp; gateways — Karavan / JBang</li><li>Third-party &amp; payment integrations</li><li>ONDC &amp; platform integrations</li></ul>
+        </article>
+        <article class="service reveal d2">
+          <span class="num">/ 03</span>
+          <h3>Kafka Event-Driven Systems &amp; Performance</h3>
+          <p>Event-driven architecture and performance work on existing backends — measured, not guessed.</p>
+          <ul><li>Kafka event flows</li><li>API performance optimisation</li><li>Docker · AWS delivery</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Skills</span><h2>The stack I work in</h2><p>Grouped by how I use them. No percentage bars — if it's listed, I've worked with it on a real project.</p></div>
+      <div class="skill-groups">
+        <article class="skill-group reveal">
+          <h3>Backend core</h3>
+          <div class="chips"><span class="hot">Java 21</span><span class="hot">Core Java</span><span class="hot">Spring Boot</span><span class="hot">Spring Security</span><span>JPA</span><span>Hibernate</span><span>Microservices</span><span>API Design</span></div>
+        </article>
+        <article class="skill-group reveal d1">
+          <h3>Data</h3>
+          <div class="chips"><span class="hot">PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>SQL</span></div>
+        </article>
+        <article class="skill-group reveal">
+          <h3>Integration &amp; messaging</h3>
+          <div class="chips"><span class="hot">Apache Camel</span><span class="hot">Karavan</span><span>JBang</span><span class="hot">Kafka</span><span>BPMN (bpmn.io)</span><span>Apache KIE</span></div>
+        </article>
+        <article class="skill-group reveal d1">
+          <h3>Delivery &amp; tools</h3>
+          <div class="chips"><span class="hot">Docker</span><span>AWS (EC2)</span><span>GitHub</span><span>Git / GitLab</span><span>Supabase</span></div>
+        </article>
+      </div>
+      <p class="skill-note reveal"><b>Honest note:</b> Kubernetes is <b>familiar only — not production</b>. I'd rather tell you that up front than oversell it.</p>
+    </div>
+  </section>
+
+  <!-- 6) EXPERIENCE -->
+  <section id="experience" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Experience</span><h2>Timeline</h2></div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="when">JUN 2026 — PRESENT</span>
+          <h3>Backend Engineer <span>· Seedz Technologies — Dubai office, remote from Ahmedabad</span></h3>
+          <p>Retail loan-origination platform for the Saudi market.</p>
+          <ul><li>Customer, origination, identity &amp; offer API gateways in Apache Camel / Karavan, run with JBang.</li><li>Kafka event flow across decision → offer → operate stages; loan flow modelled in BPMN.</li></ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="when">FEB 2024 — JUN 2026</span>
+          <h3>Backend Developer <span>· Opl — Fintech platform</span></h3>
+          <p>Fintech product backends — APIs and services in the finance space, alongside Upwork client work.</p>
+          <ul><li>Spring Boot APIs &amp; microservices for a fintech platform.</li><li>Performance optimisation work — 30% API response-time cut on services handling 5,000+ requests.</li></ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="when">JUN — DEC 2023</span>
+          <h3>Backend Developer <span>· VasyERP</span></h3>
+          <p>ERP / retail platform backend, including ONDC network integration work.</p>
+          <ul><li>ONDC integration connecting the ERP platform to India's open commerce network.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- JOB TRACKER -->
+  <section id="tracker" style="border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="tracker-head reveal">
+        <div class="sec-head"><span class="label">Job tracker</span><h2>Every application, one place</h2><p>All confirmed applications, newest first — filter by status or country, or search a company, role or city.</p></div>
+        <span class="updated-pill"><i></i>Last updated 10 Dec 2026</span>
+      </div>
+
+      <div class="tracker-dash reveal">
+        <div class="tcard"><b>128</b><span>Applied</span><small>Confirmed applications</small></div>
+        <div class="tcard pending"><b>69</b><span>Pending</span><small>Includes 1 uncertain</small></div>
+        <div class="tcard rejected"><b>59</b><span>Rejected</span><small>Firm rejections</small></div>
+        <div class="tcard countries"><b>14</b><span>Countries</span><small>Germany leads with 65</small></div>
+      </div>
+
+      <div class="country-panel reveal">
+        <h3>By country</h3>
+        <p>Tap a country to filter the list below. Tap it again to clear.</p>
+        <div class="country-grid">
+          <button type="button" class="country-item" data-country="Germany" aria-pressed="false"><span class="country-name">Germany</span><span class="country-count">65</span><span class="country-track"><span style="width:100.0%"></span></span></button>
+          <button type="button" class="country-item" data-country="Australia" aria-pressed="false"><span class="country-name">Australia</span><span class="country-count">24</span><span class="country-track"><span style="width:36.9%"></span></span></button>
+          <button type="button" class="country-item" data-country="Poland" aria-pressed="false"><span class="country-name">Poland</span><span class="country-count">7</span><span class="country-track"><span style="width:10.8%"></span></span></button>
+          <button type="button" class="country-item" data-country="Japan" aria-pressed="false"><span class="country-name">Japan</span><span class="country-count">7</span><span class="country-track"><span style="width:10.8%"></span></span></button>
+          <button type="button" class="country-item" data-country="Switzerland" aria-pressed="false"><span class="country-name">Switzerland</span><span class="country-count">5</span><span class="country-track"><span style="width:7.7%"></span></span></button>
+          <button type="button" class="country-item" data-country="Finland" aria-pressed="false"><span class="country-name">Finland</span><span class="country-count">4</span><span class="country-track"><span style="width:6.2%"></span></span></button>
+          <button type="button" class="country-item" data-country="Canada" aria-pressed="false"><span class="country-name">Canada</span><span class="country-count">3</span><span class="country-track"><span style="width:4.6%"></span></span></button>
+          <button type="button" class="country-item" data-country="Luxembourg" aria-pressed="false"><span class="country-name">Luxembourg</span><span class="country-count">3</span><span class="country-track"><span style="width:4.6%"></span></span></button>
+          <button type="button" class="country-item" data-country="Belgium" aria-pressed="false"><span class="country-name">Belgium</span><span class="country-count">2</span><span class="country-track"><span style="width:3.1%"></span></span></button>
+          <button type="button" class="country-item" data-country="New Zealand" aria-pressed="false"><span class="country-name">New Zealand</span><span class="country-count">2</span><span class="country-track"><span style="width:3.1%"></span></span></button>
+          <button type="button" class="country-item" data-country="Portugal" aria-pressed="false"><span class="country-name">Portugal</span><span class="country-count">2</span><span class="country-track"><span style="width:3.1%"></span></span></button>
+          <button type="button" class="country-item" data-country="Sweden" aria-pressed="false"><span class="country-name">Sweden</span><span class="country-count">2</span><span class="country-track"><span style="width:3.1%"></span></span></button>
+          <button type="button" class="country-item" data-country="Ireland" aria-pressed="false"><span class="country-name">Ireland</span><span class="country-count">1</span><span class="country-track"><span style="width:1.5%"></span></span></button>
+          <button type="button" class="country-item" data-country="Netherlands" aria-pressed="false"><span class="country-name">Netherlands</span><span class="country-count">1</span><span class="country-track"><span style="width:1.5%"></span></span></button>
+        </div>
+      </div>
+
+      <div class="tracker-controls" role="search">
+        <div class="status-chips" role="group" aria-label="Filter by status">
+          <button type="button" class="tchip active" data-status="all">All <span class="n">128</span></button>
+          <button type="button" class="tchip" data-status="pending">Pending <span class="n">69</span></button>
+          <button type="button" class="tchip" data-status="rejected">Rejected <span class="n">59</span></button>
+        </div>
+        <label class="sr-only" for="countryFilter" style="position:absolute;left:-9999px">Filter by country</label>
+        <select id="countryFilter" aria-label="Filter by country">
+          <option value="all">All countries (128)</option>
+            <option value="Germany">Germany (65)</option>
+            <option value="Australia">Australia (24)</option>
+            <option value="Poland">Poland (7)</option>
+            <option value="Japan">Japan (7)</option>
+            <option value="Switzerland">Switzerland (5)</option>
+            <option value="Finland">Finland (4)</option>
+            <option value="Canada">Canada (3)</option>
+            <option value="Luxembourg">Luxembourg (3)</option>
+            <option value="Belgium">Belgium (2)</option>
+            <option value="New Zealand">New Zealand (2)</option>
+            <option value="Portugal">Portugal (2)</option>
+            <option value="Sweden">Sweden (2)</option>
+            <option value="Ireland">Ireland (1)</option>
+            <option value="Netherlands">Netherlands (1)</option>
+        </select>
+        <div class="tracker-search"><input id="trackerSearch" type="search" placeholder="Search company, role or city…" aria-label="Search company, role or city" autocomplete="off"></div>
+        <span class="showing" id="trackerShowing" aria-live="polite"></span>
+      </div>
+
+      <div class="job-list" id="jobList">
+        <div class="job-head" aria-hidden="true"><span>Company / Role</span><span>Location</span><span>Applied</span><span>Score</span><span>Status</span><span></span></div>
+        <div id="jobRows"></div>
+      </div>
+
+      <p class="tracker-note">Counts exclude the 16 unreconciled LinkedIn Easy Apply runs from 17 Nov 2026, and 3 reposts that were recorded but not counted in the 128. The Revolut Lisbon row is marked <b>Uncertain</b> — its rejection email named no role — and is counted within the 69 pending.</p>
+    </div>
+  </section>
+
+  <!-- 7) CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">Contact</span><h2>Let's build your backend</h2><p>Available now at €250/day, 100% remote. Fastest reply is email or Upwork — both checked daily.</p></div>
+      <div class="hire">
+        <div class="cta-panel reveal">
+          <div>
+            <h3>Have an API, gateway or fintech backend to build?</h3>
+            <p>Tell me what it needs to do and who it's for — I'll reply with how I'd approach it and a straight answer on fit.</p>
+          </div>
+          <div class="rate-row">
+            <div class="rate"><b>€250/day</b>Freelance rate</div>
+            <div class="rate"><b>Available now</b>Remote · worldwide</div>
+            <div class="rate"><b>Ahmedabad, India</b>IST · Dubai-office hours overlap</div>
+          </div>
+          <a class="cta-mail" href="mailto:rahulvaghela1428@gmail.com?subject=Backend%20project%20—%20via%20portfolio">Email me — rahulvaghela1428@gmail.com</a>
+        </div>
+        <div class="platforms reveal d1">
+          <a class="platform" href="mailto:rahulvaghela1428@gmail.com"><div><b>Email</b><span>rahulvaghela1428@gmail.com</span></div><span class="go">Write ↗</span></a>
+          <a class="platform" href="https://www.linkedin.com/in/rahulvaghela0428" target="_blank" rel="noopener"><div><b>LinkedIn</b><span>linkedin.com/in/rahulvaghela0428</span></div><span class="go">Connect ↗</span></a>
+          <a class="platform" href="https://github.com/rahulvaghela026" target="_blank" rel="noopener"><div><b>GitHub</b><span>github.com/rahulvaghela026</span></div><span class="go">View code ↗</span></a>
+          <a class="platform" href="https://www.upwork.com/freelancers/~0171bfa0a5272045b1" target="_blank" rel="noopener"><div><b>Upwork</b><span>7 client projects · hire me there</span></div><span class="go">Hire me ↗</span></a>
+          <a class="platform" href="https://contra.com/rahul_vaghela_za76gdup/work" target="_blank" rel="noopener"><div><b>Contra</b><span>Services, projects &amp; CV published</span></div><span class="go">View ↗</span></a>
+          <a class="platform" href="https://www.freelancermap.com/profile/freelance-backend-engineer-java-spring-boot-microservices-fintech-payments" target="_blank" rel="noopener"><div><b>freelancermap</b><span>€250/day · 100% available</span></div><span class="go">View ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head reveal"><span class="label">For recruiters</span><h2>Good to know</h2></div>
+      <div class="faq reveal">
+        <div class="faq-item"><button class="faq-q">What do you charge? <span>+</span></button><div class="faq-a">€250/day for freelance and contract work, remote only — the rate published on my freelancermap, Contra and freelance.de profiles.</div></div>
+        <div class="faq-item"><button class="faq-q">Where are you based? <span>+</span></button><div class="faq-a">Ahmedabad, Gujarat, India — working remotely for the Dubai office of Seedz Technologies. For employed roles in Germany, Finland or Sweden I need visa sponsorship (EU Blue Card / specialist permit routes).</div></div>
+        <div class="faq-item"><button class="faq-q">Can I verify the projects on this page? <span>+</span></button><div class="faq-a">Yes. Every Upwork project links to its real Contra project page, and the full portfolios are on Upwork, Contra and freelancermap. Employment work (Seedz, Opl, VasyERP) is in the timeline above with dates.</div></div>
+        <div class="faq-item"><button class="faq-q">Which languages do you work in? <span>+</span></button><div class="faq-a">English fluent (working language), Hindi native, Gujarati at home, German basic (A1–A2).</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:15px"><span class="avatar" style="width:30px;height:30px;font-size:12px">RV</span> Rahul Vaghela</div>
+    <span>Java · Spring Boot · Camel · Kafka — Ahmedabad, India</span>
+    <span>© 2026 Rahul Vaghela</span>
+  </div>
+</footer>
+
+<script>
+/* ---- Case-study projects: Problem -> Role -> Outcome. Strongest first. ---- */
+var projects=[
+ {title:"Retail Loan Origination — Seedz",when:"Jun 2026 — Present",src:"Seedz · Employment",alt:true,featured:true,cats:["apis","payments","fintech"],
+  problem:"A retail lending product needs customer, origination, identity and offer systems to talk to each other reliably as an application moves from application to decision to payout stages.",
+  role:"Backend engineer — I build and maintain the Apache Camel API gateways (designed in Karavan, run with JBang) and the Kafka event flow, with the loan process modelled in BPMN.",
+  outcome:"Gateways live in the platform's integration layer; applications flow through decision → offer → operate stages on events instead of manual hand-offs.",
+  tags:["Java","Spring Boot","Apache Camel","Karavan","Kafka","BPMN"],link:""},
+ {title:"Fintech Platform — Opl",when:"Feb 2024 — Jun 2026",src:"Opl · Employment",alt:true,cats:["apis","fintech"],
+  problem:"A fintech product needed dependable backend APIs and services that stay fast as request volume grows.",
+  role:"Backend developer — Spring Boot APIs and microservices for the platform, including performance optimisation work.",
+  outcome:"Optimisation cut API response time by 30% on services handling 5,000+ requests.",
+  tags:["Java","Spring Boot","Microservices","REST APIs"],link:""},
+ {title:"ONDC Integration — VasyERP",when:"2023",src:"VasyERP · Employment",alt:true,cats:["apis","payments"],
+  problem:"VasyERP's retail/ERP platform needed to connect to ONDC, India's open commerce network, so its sellers could trade on the network.",
+  role:"Backend developer — built the ONDC integration between the ERP platform and the network.",
+  outcome:"Integration delivered and published as a portfolio project on Contra and freelancermap.",
+  tags:["Java","ONDC","Integrations","APIs"],link:"https://contra.com/p/R3WERAXE-ondc-integration-vasy"},
+ {title:"Farm-link",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"The farming ecosystem needed a practical way to link farmers and buyers in one workflow.",
+  role:"Backend developer — built the platform backend and its data workflow for the client via Upwork.",
+  outcome:"Delivered as a completed Upwork project; full page with the original project files is on Contra.",
+  tags:["Java","Backend","Platform"],link:"https://contra.com/p/cs337LXA"},
+ {title:"Nutrition AI — BiteRite",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"A nutrition product needed AI-driven food features with a mobile app users could actually stick with.",
+  role:"Developer via Upwork — worked on the product with a React Native mobile app and its supporting backend.",
+  outcome:"Delivered as a completed Upwork project; screenshots and details are on Contra and Upwork.",
+  tags:["React Native","AI","Mobile"],link:"https://contra.com/p/UWF3gcNm"},
+ {title:"Sports Venue Booking — PickupHub",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","payments"],
+  problem:"Sports venues and players needed real-time availability and a booking flow that doesn't double-book a slot.",
+  role:"Developer via Upwork — built the real-time booking platform for the client.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Real-time","Booking","Platform"],link:"https://contra.com/p/OLrmbAOL-real-time-sports-venue-booking-platform"},
+ {title:"Ticketing & Events — Ticket Fairy",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","payments"],
+  problem:"Event organisers needed ticketing and event management in one place instead of scattered tools.",
+  role:"Developer via Upwork — built the ticketing and event management platform.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Ticketing","Events","Platform"],link:"https://contra.com/p/UrqBm6oY-ticketing-and-event-management-platform-development"},
+ {title:"E-Commerce Backend — Harts of Stur",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis"],
+  problem:"A UK retailer needed an e-commerce backend that holds up at high volume.",
+  role:"Backend developer via Upwork — worked on the high-volume e-commerce platform backend.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["E-commerce","Backend","High Volume"],link:"https://contra.com/p/LAZPLv7E-high-volume-e-commerce-platform-backend"},
+ {title:"Financial Dashboard — Prosperety",when:"Upwork client",src:"Upwork client",alt:false,cats:["apis","fintech"],
+  problem:"Users needed a clear, data-driven view of their finances instead of scattered numbers.",
+  role:"Developer via Upwork — built the financial solution dashboard platform.",
+  outcome:"Delivered as a completed Upwork project; full case page is on Contra.",
+  tags:["Finance","Dashboards","Backend"],link:"https://contra.com/p/cqcrql7F-financial-solution-dashboard-platform"}
+];
+function renderProjects(filter){
+  var grid=document.getElementById('projectGrid'); grid.innerHTML='';
+  projects.filter(function(p){return filter==='all'||p.cats.indexOf(filter)>-1;}).forEach(function(p,i){
+    var el=document.createElement('article');
+    el.className='proj'+(p.featured&&filter==='all'?' featured':'');
+    el.style.animationDelay=(i*0.05)+'s';
+    var linkHtml=p.link?'<a class="proj-link" href="'+p.link+'" target="_blank" rel="noopener">View full project on Contra ↗</a>':'<span class="proj-link" style="color:var(--muted2)">Employment project — details in Experience ↓</span>';
+    el.innerHTML='<div class="proj-top"><h3>'+p.title+'</h3><span class="when">'+p.when+'</span></div>'
+      +'<div><span class="src-tag'+(p.alt?' alt':'')+'">'+p.src+'</span></div>'
+      +'<dl class="case"><div><dt>Problem</dt><dd>'+p.problem+'</dd></div><div><dt>My role</dt><dd>'+p.role+'</dd></div><div><dt>Outcome</dt><dd><strong>'+p.outcome+'</strong></dd></div></dl>'
+      +'<div class="tags">'+p.tags.map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'
+      +linkHtml;
+    grid.appendChild(el);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">Nothing in this filter yet.</p>';
+}
+renderProjects('all');
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active');});c.classList.add('active');renderProjects(c.dataset.filter);});});
+
+/* marquee */
+var words=['Java 21','Spring Boot','Apache Camel','Karavan','Kafka','Microservices','REST APIs','PostgreSQL','Docker','Spring Security','Fintech','Payments'];
+document.getElementById('strip').innerHTML=words.concat(words).map(function(w){return '<span>✦ &nbsp;'+w+'</span>';}).join('');
+
+/* animated counters — run once */
+function animateCount(el){
+  var end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0',10),start=null;
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1100,1),e=1-Math.pow(1-p,3),v=end*e;el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var cObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cObs.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cObs.observe(el);});
+
+/* reveal-once on scroll */
+var rObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rObs.observe(el);});
+
+/* menu */
+document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('mobileMenu').classList.toggle('open');});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open');});});
+
+/* faq */
+document.querySelectorAll('.faq-item').forEach(function(item){
+  item.querySelector('.faq-q').addEventListener('click',function(){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q span').textContent='+';});
+    if(!open){item.classList.add('open');item.querySelector('.faq-q span').textContent='−';}
+  });
+});
+
+/* ---- Job tracker: 128 confirmed applications, newest first (updated 10 Dec 2026).
+   Row format: [company, title, country, city, date applied, score, status, job link, rejected date] ---- */
+(function(){
+  var jobs=[["osapiens","Software Engineer - Backend (Java) (m/f/x)","Germany","Mannheim","2026-12-10",78,"pending",null,null],["Lanson Partners","Java Developer","Australia","Melbourne","2026-12-10",85,"pending",null,null],["PRA","Full Stack Developer","Australia","Sydney","2026-12-10",65,"pending",null,null],["Next Technologies (Australia) Pty Ltd","Software Engineer","Australia","Sydney","2026-12-10",65,"pending",null,null],["Campfire Digital Services","Software Engineer","Australia","Perth","2026-12-10",60,"pending",null,null],["Vestlane","Software Engineer, Product (Full-Stack: Angular, Kotlin, MongoDB)","Germany","Remote","2026-12-09",72,"rejected","https://www.linkedin.com/jobs/view/4497406326/","2026-12-10"],["Debeka","Java-Backend-Entwickler Rechenkern (w/m/d)","Germany","Koblenz","2026-12-09",62,"pending","https://debeka.wd3.myworkdayjobs.com/de-DE/Karriere/job/Koblenz/Java-Backend-Entwickler-Rechenkern--w-m-d-_JR13662",null],["Zalando","Software Engineer (Backend) – all genders","Germany","Berlin","2026-12-09",78,"pending","https://jobs.zalando.com/en/jobs/success",null],["Optica Abrechnungszentrum Dr. Güldener GmbH","Full Stack Software Entwickler (m/w/d) – Software Security & Vulnerability Management","Germany","Stuttgart","2026-12-08",62,"pending","https://jobs.drgueldener.de/de/jobs/144/form",null],["TGW Logistics","Software Developer (M/W/D)*","Germany","Regensburg or Teunz","2026-12-08",72,"pending","https://recruiting.tgw-group.com",null],["BEC Medical GmbH","Softwareentwickler (Mensch) für guidoo – Produktsoftware & Forschungsprojekte","Germany","Magdeburg","2026-12-08",75,"pending","https://jobs.b-e-c.de/en/apply?id=603a11",null],["Optica Abrechnungszentrum Dr. Güldener GmbH","Full Stack Software Entwickler (m/w/d)","Germany","Stuttgart","2026-12-07",65,"pending","https://jobs.drgueldener.de/de/jobs/146/form",null],["Avelios Medical","Full Stack Engineer (all genders)","Germany","Munich","2026-12-07",62,"pending","https://jobs.ashbyhq.com/avelios-medical",null],["BarmeniaGothaer AG","Fullstack-Entwickler*in Java","Germany","Wuppertal","2026-12-07",68,"pending",null,null],["BarmeniaGothaer AG","Softwareentwickler*in Customer Data Store","Germany","Cologne","2026-12-07",60,"pending",null,null],["CompuGroup Medical SE & Co. KGaA","Software Developer Java (m/w/d) – eHealth","Germany","Cologne","2026-12-07",60,"rejected","https://cgm.wd3.myworkdayjobs.com","2026-12-07"],["VRG-Gruppe","Softwareentwickler (m/w/d)","Germany","Oldenburg","2026-12-06",62,"rejected","https://vrgjobs.career.softgarden.de/application/?jobId=68834250","2026-12-10"],["puntus","Software Developer - Full Stack Java-Entwickler (w/m/d)","Germany","Möglingen","2026-12-06",60,"pending","https://www.puntus.com/de-de/jetzt-bewerben?job=1430",null],["Solidgate","Kotlin/Java Engineer","Poland","Warsaw","2026-12-06",70,"pending","https://dou.eu/jobs/179622518469af",null],["Avenga Poland","Integration Engineer","Poland","Wrocław","2026-12-06",60,"rejected",null,"2026-12-09"],["Team Connect Sp. z o.o.","Java Developer","Poland","Warsaw","2026-12-06",65,"pending",null,null],["RANDLAB SOFTWARE sp. z o.o.","Java Backend Developer (K/M/N)","Poland","Warsaw","2026-12-06",70,"pending",null,null],["Edge One Solutions Sp. z o.o.","Java Backend Developer","Poland","Warsaw","2026-12-06",70,"pending",null,null],["ARCHE SOLUTIONS Sp. z o.o.","Java Backend Developer","Poland","","2026-12-06",68,"pending",null,null],["Edge One Solutions Sp. z o.o.","Java Developer","Poland","Kraków","2026-12-06",68,"pending",null,null],["FinXL IT Professional Services","Associate Software Engineer - Java","Australia","Sydney","2026-12-06",62,"pending",null,null],["Viable Solutions Pty Ltd","API Engineer","Australia","Melbourne","2026-12-06",70,"pending",null,null],["Robert Half","Full Stack Developer","Australia","Brisbane","2026-12-06",65,"pending",null,null],["SongPush (WePush)","Fullstack Platform Engineer","Germany","Berlin","2026-12-04",null,"pending",null,null],["Snowflake","Software Engineer - Java Platform","Germany","","2026-12-04",null,"pending",null,null],["Snowflake","Software Engineer - Database Search","Germany","","2026-12-04",null,"rejected",null,"2026-12-04"],["Plunet","Professional Backend Developer (w/m/d)","Germany","Würzburg","2026-12-04",82,"rejected","https://www.linkedin.com/jobs/view/4495799949/","2026-12-10"],["Findr","Software Engineer - Full Stack - Java, AI, R&D - Heidelberg","Germany","Heidelberg","2026-12-04",78,"rejected","https://www.linkedin.com/jobs/view/4498516627/","2026-12-07"],["ALTEN","Java Software Developer Mission Support Systems (all gender)","Germany","Manching","2026-12-04",65,"rejected","https://www.linkedin.com/jobs/view/4399508503/","2026-12-07"],["BFI Informationssysteme GmbH","Software Developer (m/w/d) - 191026-3-MUC","Germany","Munich","2026-12-03",68,"pending",null,null],["PerZukunft","Programmierer (m/w/d) für Datenbank und Anwendungsentwicklung","Germany","Berlin","2026-12-03",68,"pending",null,null],["Findr","Full-Stack Developer - FinTech - Java, Kotlin, React, Angular, AI & Cloud","Germany","Frankfurt am Main","2026-12-03",68,"rejected","https://www.linkedin.com/jobs/view/4496332443/","2026-12-06"],["Gardia (microsynetics GmbH)","Back-End-Entwickler:in","Germany","Remote","2026-12-03",78,"rejected",null,"2026-12-06"],["NavVis","Full-Stack Software Engineer (F/M/D)","Germany","Munich","2026-12-03",72,"rejected",null,"2026-12-04"],["Avanza Bank","Software Engineer - Backend","Sweden","Stockholm","2026-12-02",68,"rejected","https://career.avanza.se/jobs/8449489-software-engineer-backend","2026-12-10"],["Kambi","Java Developer – Data Platform","Sweden","Stockholm","2026-12-02",78,"rejected","https://kambi.teamtailor.com/jobs/8801420-java-developer-data-platform","2026-12-09"],["ASV Wadeson","Software Engineer, Agentic Applications for Public Practice","Australia","Melbourne","2026-12-02",62,"rejected",null,"2026-12-10"],["FinXL IT Professional Services","Associate Software Engineer - AI","Australia","Sydney","2026-12-02",62,"pending",null,null],["Clicks IT Recruitment (QLD)","Software Engineer - Clinical Systems","Australia","Gold Coast","2026-12-02",62,"rejected",null,"2026-12-08"],["Gatter 3 Technik GmbH","Java Softwareentwickler (m/w/d)","Germany","Holzwickede","2026-12-01",64,"pending","https://gatter-3-technik.heyrecruit.de/?page=danke&job=119688&location=39492",null],["Peoplebank","Java Backend Engineer","Australia","","2026-12-01",null,"pending",null,null],["NCG Australia Pty Ltd","Software Engineer","Australia","","2026-12-01",null,"pending",null,null],["Emanate Technology Pty Ltd","Senior Java Engineer","Australia","","2026-12-01",null,"pending",null,null],["The Argyle Network","Backend Product Engineer","Australia","","2026-12-01",null,"pending",null,null],["Facere AI","Backend Software Engineer (Product)","Australia","","2026-12-01",null,"pending",null,null],["Bluefin Resources Pty Limited","Senior Java Engineer","Australia","","2026-12-01",null,"pending",null,null],["The Onset","Java Software Engineer","Australia","","2026-12-01",null,"pending",null,null],["The Argyle Network","Full Stack Software Engineer — Growing Australian FinTech SaaS Product Company","Australia","Sydney","2026-12-01",null,"pending",null,null],["Lanson Partners","Senior Java Engineer","Australia","Sydney","2026-11-30",null,"pending",null,null],["HiTech Personnel","Java Developer - Java, JEE, JSF, CI/CD","Australia","","2026-11-30",null,"pending",null,null],["Private Advertiser","Software Developer (Low-Code)","Australia","Sydney","2026-11-30",null,"pending",null,null],["M&T Resources","Java Developer","Australia","","2026-11-30",null,"rejected",null,"2026-12-01"],["EPOS CAT GmbH","Software-Entwickler (m/w/d)","Germany","Ingolstadt","2026-11-29",64,"pending",null,null],["edenity.","Software Engineer","Germany","Remote","2026-11-29",65,"rejected",null,"2026-12-02"],["BaehrBots GmbH","Software Developer | Java Full-Stack","Germany","Dresden","2026-11-29",66,"rejected",null,"2026-11-30"],["Mischok GmbH","Fullstack-Developer (m/w/d)","Germany","Augsburg","2026-11-29",62,"rejected",null,"2026-12-01"],["Ozzy Tyres","Software Engineer","Australia","Sydney","2026-11-29",68,"pending",null,null],["Peoplebank","Software Engineer (Java, JavaScript & Angular)","Australia","Sydney","2026-11-29",62,"pending",null,null],["Potentia","Software Java Developer (Ref BH-20607)","New Zealand","Wellington","2026-11-29",88,"pending","https://www.potentia.co.nz/job/61430427-software-java-developer",null],["Socialite Recruitment Ltd.","Java Software Developer","New Zealand","Wellington","2026-11-29",85,"rejected","https://www.linkedin.com/jobs/view/4492524885/","2026-12-02"],["RockstarDevelopers GmbH","Fullstack Entwickler Java / Angular (m/w/d) – Mid-Level","Germany","Remote","2026-11-28",65,"rejected","https://www.linkedin.com/jobs/view/4493829380/","2026-11-30"],["Findr","Full-Stack Developer - FinTech - Java, Kotlin, React, Angular, AI & Cloud","Germany","Frankfurt am Main","2026-11-28",68,"rejected","https://www.linkedin.com/jobs/view/4495539360/","2026-12-01"],["fintavo","Founding Software Engineer","Germany","Munich","2026-11-26",62,"rejected","https://www.linkedin.com/jobs/view/4492682622/","2026-11-29"],["Smartly","Software Engineer, Large-Scale Data Systems","Finland","Helsinki","2026-11-26",63,"pending","https://job-boards.greenhouse.io/smartlyio/jobs/6010952004",null],["VanSprint","Full-Stack Entwickler (m/w/d)","Germany","Darmstadt","2026-11-25",62,"pending","https://www.linkedin.com/jobs/view/4491916133/",null],["Navan","Backend Software Engineer","Germany","Berlin","2026-11-25",82,"rejected","https://navan.com/careers/openings/8336679?gh_jid=8336679&gh_src=3puxe60w1us","2026-11-26"],["Simpleprax","Fullstack Engineer (m/w/d)","Germany","Munich","2026-11-25",62,"rejected","https://www.linkedin.com/jobs/view/4491383702/","2026-11-26"],["DataGuard","Fullstack Software Engineer (m/f/d)","Germany","Munich / Berlin","2026-11-25",64,"rejected","https://www.dataguard.com/careers/jobs/fullstack-software-engineer-mfd","2026-11-30"],["Remion Oy","Software Developer, Java Backend / Cloud","Finland","Tampere","2026-11-25",68,"pending","https://duunitori.fi/tyopaikat/tyo/remion-software-developer-java-backend-cloud-sdsuu-20735164",null],["Intergrid Oy","Full Stack Engineer","Finland","Helsinki","2026-11-25",64,"pending","https://careers.intergridsystems.com/jobs/6840523-full-stack-engineer",null],["ICEYE","Fullstack Engineer, Product Engineering","Finland","Espoo","2026-11-25",66,"rejected","https://jobs.ashbyhq.com/iceye/8d27f213-6661-450f-a7be-7d5d461c7a59/application","2026-11-30"],["Teoresi Group","Software Engineer – Platform and Infrastructure (Backend / Cloud / DevOps)","Germany","Greater Munich","2026-11-24",72,"rejected","https://www.linkedin.com/jobs/view/4484657455/","2026-11-27"],["Envidual","Senior Backend Java Developer (m/w/d)","Germany","Munich","2026-11-24",70,"rejected","https://www.linkedin.com/jobs/view/4488929870/","2026-11-25"],["Envidual","Fullstack Developer (m/w/d)","Germany","Munich","2026-11-24",62,"rejected","https://www.linkedin.com/jobs/view/4485542167/","2026-11-25"],["Optimus Search","Senior Java Software Engineer (Fullstack Developer for a Frankfurt consultancy)","Germany","Frankfurt","2026-11-24",62,"rejected","https://www.linkedin.com/jobs/view/4481462056/","2026-11-27"],["Flink","Senior Software Engineer Backend Pre-ordering (m/f/d)","Germany","Berlin","2026-11-24",68,"rejected","https://www.linkedin.com/jobs/view/4491829822/","2026-12-01"],["JustPlay GmbH","Backend Engineer (all genders)","Germany","Berlin","2026-11-23",70,"rejected","https://jobs.ashbyhq.com/justplay-gmbh","2026-12-04"],["Stackgini","Product Engineer (m/f/d)","Germany","Berlin","2026-11-23",63,"rejected",null,"2026-11-24"],["Jobgether","Middle Software Engineer – Backend (Platform)","Germany","Remote","2026-11-22",80,"pending","https://www.linkedin.com/jobs/view/4490407781/",null],["CWA GmbH","Software-Entwickler (m/w/d) – Java Fullstack Developer","Germany","Lilienthal","2026-11-22",70,"pending","https://www.linkedin.com/jobs/view/4492342562/",null],["BLP Software","Fullstack Entwickler:in","Germany","Schorndorf","2026-11-22",65,"rejected","https://www.linkedin.com/jobs/view/4490894821/","2026-11-23"],["HR UNIVERSAL","Software Engineer (m/w/d) Bank","Germany","Berlin","2026-11-22",65,"rejected","https://hr-universal.de/stellenangebot/7751/software-engineer-(m-w-d)-bank-in-berlin/","2026-11-30"],["BLP (BLP Digital AG)","Integration Engineer, ERP","Switzerland","Zurich","2026-11-22",65,"pending","https://blp.digital/company/careers?ashby_jid=fbfe9535-22d5-48bd-a02d-976983a5fd0a",null],["BLP (BLP Digital AG)","Backend Engineer - Integration Platform","Switzerland","Zurich","2026-11-22",60,"pending","https://blp.digital/company/careers?ashby_jid=7f918557-20af-418c-bb8c-7c4f672a83b5",null],["BLP (BLP Digital AG)","Software Engineer (Backend)","Switzerland","Zurich","2026-11-22",60,"pending","https://jobs.ashbyhq.com/blp-digital/1552609c-a623-41f5-b117-64029ca90826/application",null],["BLP (BLP Digital AG)","Software Engineer - Expenses Team","Switzerland","Zurich","2026-11-22",60,"rejected","https://jobs.ashbyhq.com/blp-digital/848ed364-c8ab-46a5-9bdc-92e47be0cf7d/application","2026-11-24"],["Swissquote Bank","Software Engineer Java Backend","Switzerland","Gland","2026-11-22",64,"pending","https://jobs.smartrecruiters.com/Swissquote/744000157731169-software-engineer-java-backend",null],["Jobgether","Middle Software Engineer - Backend (Platform)","Belgium","Remote","2026-11-22",85,"pending","https://www.linkedin.com/jobs/view/4490410547/",null],["StaffYourTribe","Java Software Engineer","Belgium","Ghent","2026-11-22",72,"rejected","https://www.linkedin.com/jobs/view/4492053165/","2026-11-25"],["Planet (Planet Labs)","Software Engineer","Germany","Berlin","2026-11-19",78,"rejected","https://job-boards.greenhouse.io/planetlabs/jobs/8190766","2026-11-20"],["Trade Republic","Backend Engineer","Germany","Berlin","2026-11-19",72,"rejected","https://traderepublic.com/careers","2026-11-22"],["Zalando","Software Engineer (All Genders), Backend, Zalando Payments","Germany","Dortmund / Berlin","2026-11-19",80,"rejected","https://jobs.zalando.com/en/jobs","2026-11-30"],["SIXT","(Senior) Java Engineer – Workforce Intelligence (m/f/d)","Germany","Munich","2026-11-19",82,"rejected","https://www.sixt.jobs","2026-11-27"],["osapiens","Java Backend Engineer (m/f/x)","Germany","Mannheim","2026-11-19",85,"rejected","https://careers.osapiens.com/en/postings/8a458af0-8ab6-404a-ba5e-4ce96932d50f","2026-11-23"],["Michael Page","Backend-Entwickler Java SpringBoot (m/w/d)","Germany","Hamburg","2026-11-18",62,"pending","https://www.michaelpage.de/job-detail/backend-entwickler-java-springboot-mwd/ref/jn-112026-7142992",null],["FERCHAU","Software Developer (m/w/d) Java","Germany","Manching","2026-11-18",64,"pending","https://recruiting.ferchau.com/de/de/software-developer-java-213631",null],["ADVERGY GmbH","Java Developer (Bis zu 100% Remote) (m/w/d)","Germany","Hamburg","2026-11-18",70,"pending","https://advergy.de/bewerbung-danke/",null],["FERCHAU","Software Developer (m/f/d) Space","Germany","Immenstaad am Bodensee","2026-11-18",62,"pending","https://recruiting.ferchau.com/de/en/software-developer-space-352861",null],["FERCHAU","Softwareentwickler (m/w/d) Aerospace und Defence","Germany","Garching bei München","2026-11-18",62,"rejected","https://recruiting.ferchau.com/de/de/softwareentwickler-aerospace-und-defence-175023","2026-11-25"],["DKB Code Factory GmbH","Backend Developer (x,f,m)","Germany","Berlin","2026-11-17",68,"rejected","https://job-boards.greenhouse.io/dkbcodefactory/jobs/5787494003","2026-12-08"],["Helsing","Software Engineer - Backend","Germany","Berlin","2026-11-17",78,"rejected","https://helsing.ai/jobs/4125061101?gh_jid=4125061101","2026-11-17"],["Dataiku","Fullstack Software Engineer - Core","Germany","Remote","2026-11-17",70,"rejected","https://job-boards.greenhouse.io/dataiku/jobs/5420293004","2026-11-18"],["Zertificon","Professional Java Developer (w/m/d)","Germany","Berlin","2026-11-15",null,"rejected",null,"2026-11-25"],["Continentale Versicherung","Java & Enterprise Entwickler (m/w/d)","Germany","Munich","2026-11-10",63,"rejected",null,"2026-11-17"],["VÖB-Service GmbH","Java Softwareentwickler (m/w/d)","Germany","Berlin","2026-11-10",72,"pending",null,null],["Michael Page","Backend Java Engineer, Osaka (English Based)","Japan","Osaka","2026-11-02",null,"pending",null,null],["Michael Page","JAVA Backend Engineer, Tokyo","Japan","Tokyo","2026-11-02",null,"pending",null,null],["Randstad","Java Developer","Japan","Tokyo","2026-11-02",72,"pending",null,null],["LOGOS IT Services","Java Back-End Developers","Luxembourg","Luxembourg","2026-11-02",90,"rejected","https://www.linkedin.com/jobs/view/4483578242/","2026-11-05"],["iKe Solutions","Java Software Engineer","Luxembourg","Luxembourg","2026-11-02",82,"rejected",null,"2026-11-05"],["Lifeware SA","Software Engineer","Luxembourg","Luxembourg","2026-11-02",62,"rejected",null,"2026-11-02"],["RiDiK (CLPS subsidiary)","Java Software Engineer","Japan","Tokyo","2026-11-01",null,"rejected","https://www.linkedin.com/jobs/view/4484808773/","2026-11-04"],["Findr","Software Engineer – Treasury & Financial Systems – Remote","Germany","Remote","2026-11-01",null,"rejected",null,"2026-11-04"],["Scotiabank","Software Engineer, Global Payments Technology (Backend Java Developer)","Canada","Toronto","2026-11-01",null,"pending","https://jobs.scotiabank.com/job/Toronto-Software-Engineer%2C-Global-Payments-Technology-%28Backend-Java-Developer%29-ON/604531517/",null],["Global Technical Talent","Full Stack Java Developer","Canada","Toronto","2026-11-01",null,"pending",null,null],["Scotiabank","Software Engineer (Java)","Canada","Toronto","2026-11-01",null,"pending","https://jobs.scotiabank.com/job/Toronto-Software-Engineer-%28Java%29-ON-M5H1H1/600463717/",null],["Money Forward X (via Money Forward, Inc.)","Backend Developer, Kotlin/Java + Spring Boot","Japan","Tokyo","2026-10-31",82,"pending","https://hrmos.co/pages/moneyforward/jobs/2269001157562417310",null],["PayPay","Backend Engineer, Core Banking & Product Features","Japan","Tokyo","2026-10-31",90,"rejected","https://job-boards.greenhouse.io/paypay/jobs/5839068004","2026-11-09"],["LY Corporation","Messaging Backend Engineer, LINE Platform","Japan","Tokyo","2026-10-31",84,"rejected","https://www.lycorp.co.jp/en/recruit/career/job-categories/ly00127/","2026-11-05"],["Stripe","Software Engineer, Payments and Risk","Ireland","Dublin","2026-10-27",78,"rejected","https://stripe.com/careers/listing/software-engineer-payments-and-risk/6717520","2026-11-09"],["Adyen","Java Software Engineer - CX","Netherlands","Amsterdam","2026-10-27",88,"rejected","https://careers.adyen.com/vacancies/6761873-java-software-engineer-senior-java-engineer-cx","2026-10-29"],["Feedzai","Software Engineer - Customer Success","Portugal","Lisbon","2026-10-27",86,"rejected","https://careers.feedzai.com/job_description/?gh_jid=7412897","2026-10-29"],["Revolut","Software Engineer (Java) — Mid/Senior Backend Engineer","Portugal","Lisbon","2026-10-27",72,"rejected_uncertain","https://www.revolut.com/careers/position/software-engineer-java-530d3bfd-bdca-4390-8f8a-bc88ddc1eb51/","2026-10-28"]];
+  var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var state={status:'all',country:'all',q:''};
+  var rowsEl=document.getElementById('jobRows');
+  var showingEl=document.getElementById('trackerShowing');
+  var countrySel=document.getElementById('countryFilter');
+  var searchEl=document.getElementById('trackerSearch');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmtDate(iso){var p=iso.split('-');return parseInt(p[2],10)+' '+months[parseInt(p[1],10)-1]+' '+p[0];}
+  function badge(status,rejectedDate){
+    if(status==='rejected')return '<span class="status-wrap"><span class="status-badge rejected">Rejected</span>'+(rejectedDate?'<span class="status-date">'+fmtDate(rejectedDate)+'</span>':'')+'</span>';
+    if(status==='rejected_uncertain')return '<span class="status-badge uncertain">Uncertain</span>';
+    if(status==='approved'||status==='interview')return '<span class="status-badge approved">'+(status==='approved'?'Approved':'Interview')+'</span>';
+    return '<span class="status-badge pending">Pending</span>';
+  }
+  function matches(j){
+    if(state.status==='pending'&&j[6]==='rejected')return false;
+    if(state.status==='rejected'&&j[6]!=='rejected')return false;
+    if(state.country!=='all'&&j[2]!==state.country)return false;
+    if(state.q){
+      var hay=(j[0]+' '+j[1]+' '+j[3]+' '+j[2]).toLowerCase();
+      if(hay.indexOf(state.q)===-1)return false;
+    }
+    return true;
+  }
+  function render(){
+    var list=jobs.filter(matches);
+    showingEl.innerHTML='Showing <b>'+list.length+'</b> of 128';
+    if(!list.length){
+      rowsEl.innerHTML='<div class="job-empty"><b>No applications match</b>Try a different search, status or country.</div>';
+      return;
+    }
+    rowsEl.innerHTML=list.map(function(j,i){
+      var score=j[5]==null?'<span class="score-pill" title="No score recorded">—</span>'
+        :'<span class="score-pill'+(j[5]>=80?' high':j[5]>=70?' mid':'')+'">'+j[5]+'/100</span>';
+      var link=j[7]?'<a class="job-link-btn" href="'+esc(j[7])+'" target="_blank" rel="noopener" aria-label="Open job posting for '+esc(j[0])+'" title="Open job posting">↗</a>':'';
+      var mobile=window.innerWidth<=920;
+      if(mobile){
+        return '<article class="job-row" style="animation-delay:'+Math.min(i,12)*0.03+'s">'
+          +'<div class="job-main"><div class="job-company">'+esc(j[0])+'</div><div class="job-title">'+esc(j[1])+'</div></div>'
+          +'<div class="job-link-cell">'+link+'</div>'
+          +'<div class="job-meta"><span class="job-loc">'+esc(j[3])+'<span>'+esc(j[2])+'</span></span>'
+          +'<span class="job-date">'+fmtDate(j[4])+'</span>'+score+badge(j[6],j[8])+'</div></article>';
+      }
+      return '<article class="job-row" style="animation-delay:'+Math.min(i,12)*0.03+'s">'
+        +'<div class="job-main"><div class="job-company">'+esc(j[0])+'</div><div class="job-title">'+esc(j[1])+'</div></div>'
+        +'<div class="job-loc">'+esc(j[3])+'<span>'+esc(j[2])+'</span></div>'
+        +'<div class="job-date">'+fmtDate(j[4])+'</div>'
+        +'<div>'+score+'</div><div>'+badge(j[6],j[8])+'</div><div class="job-link-cell">'+link+'</div></article>';
+    }).join('');
+  }
+  document.querySelectorAll('.tchip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('.tchip').forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');state.status=chip.dataset.status;render();
+    });
+  });
+  function syncCountryButtons(){
+    document.querySelectorAll('.country-item').forEach(function(b){
+      var on=b.dataset.country===state.country;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  countrySel.addEventListener('change',function(){state.country=countrySel.value;syncCountryButtons();render();});
+  document.querySelectorAll('.country-item').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.country=(state.country===b.dataset.country)?'all':b.dataset.country;
+      countrySel.value=state.country;syncCountryButtons();render();
+      document.getElementById('jobList').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  searchEl.addEventListener('input',function(){state.q=searchEl.value.trim().toLowerCase();render();});
+  var resizeTimer;
+  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(render,180);});
+  render();
+})();
+</script>
+</body>
+</html>
